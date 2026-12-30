@@ -1,6 +1,6 @@
 # 11. R7: muchos parámetros, pocos activos
 
-R7 cambia de estrategia: en vez de un modelo denso de 98 M que lee 500 M tokens, usa un modelo de 217 M parámetros del que cada token solo activa 20,7 M, y lee 1.900 M tokens. En la prueba corta bajó 89,6 mBPB frente al control de R5, cuatro veces más que la mejor combinación de R6.
+R7 cambia de estrategia: en vez de un modelo denso de 98 M que lee 500 M tokens, usa un modelo de 217 M parámetros del que cada token solo activa 20,7 M, y lee 1.900 M tokens. En la prueba corta bajó 89,6 mBPB frente al control de R5, cuatro veces más que la mejor combinación de R6. El entrenamiento completo dio **0,9584 BPB** en el examen oficial, 82 mBPB menos que R5.
 
 ### La idea: un comité de especialistas
 
@@ -83,4 +83,21 @@ El examen oficial sobre ese mismo checkpoint de prueba dio 1,3699 (ES 1,2327, CA
 
 ### El entrenamiento completo
 
-R7 completo corre en Colab sobre una A100 de 40 GB, a unos 150.000 a 168.000 tokens por segundo y con 15 GB de memoria. Tardará entre 3,3 y 4 horas. Esperamos un resultado de entre 0,98 y 1,00 BPB, lo que nos devolvería al top 5. Es una estimación a partir de una sola semilla y de pruebas cortas: la cifra real la dará el examen.
+R7 completo se entrenó en Colab sobre una A100 de 40 GB: 19.791 pasos y 1.900 M tokens en 2 h 40 min, a unos 205.000 tokens por segundo y con 24 GB de memoria. El reparto entre expertos se mantuvo sano todo el rato: el experto más cargado nunca pasó de 2,1 veces la media.
+
+**Resultado oficial: 0,9584 BPB.** Son 82 mBPB menos que R5 (1,0407), un 8 % mejor, y un 18 % mejor que el baseline (1,1688). Por lengua: castellano 0,8655, catalán 0,9537, gallego 1,0095 y euskera 1,0976. El 30 de diciembre de 2026 era la tercera mejor marca por participante.
+
+| Corte | Validación interna R7 | Interna R5 | Diferencia | Examen oficial R7 |
+|---|---:|---:|---:|---:|
+| 10 % | 1,1074 | 1,2391 | −132 | 1,1230 |
+| 25 % | 1,0362 | 1,1536 | −117 | 1,0489 |
+| 50 % | 1,0050 | 1,1144 | −109 | 1,0166 |
+| 75 % | 0,9735 | 1,0748 | −101 | 0,9843 |
+| 100 % | 0,9478 | 1,0296 | −82 | **0,9584** |
+
+Dos lecciones:
+
+- **La ventaja se reduce con el entrenamiento.** El modelo grande saca más ventaja al principio. En el último tramo, el del enfriamiento del ritmo de aprendizaje, R7 bajó 26 mBPB y R5 había bajado 45. Nuestra predicción a mitad de camino (0,937 interno) fue 11 mBPB optimista justo por eso.
+- **La validación interna predice bien el examen.** El examen oficial salió unos 11 mBPB por encima de la validación interna, la misma distancia que en R5. Con esa regla predijimos 0,959 a partir de la cifra interna, y salió 0,9584.
+
+Todos los números están en [`results/r7/tabla_bpb.md`](https://github.com/LManuXx/small-lm-on-a-budget/blob/main/results/r7/tabla_bpb.md).

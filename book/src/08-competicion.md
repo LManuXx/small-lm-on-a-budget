@@ -45,4 +45,4 @@ Así estaba la cabeza de la clasificación el 30-12-2026, mañana:
 | 5 | [cauce-moe16 (#108)](https://github.com/cervanteslabs/parametro-golfo/pull/108) | 1,0130 | MoE de 16 expertos |
 | 13 | **r5-copia-docmask (#92), nosotros** | **1,0407** | Transformer denso de 98 M con copia, 500 M tokens |
 
-Cuando enviamos R5 quedó 4.º. En pocos días los demás pasaron a modelos MoE con memorias léxicas y más datos, y bajamos al 13.º. R7 es nuestra respuesta. Fuente: \[LEADERBOARD.md\](https://github.com/cervanteslabs/parametro-golfo/blob/main/leaderboard/LEADERBOARD.md), consultado el 30-12-2026; ninguno de estos envíos está verificado aún.
+Cuando enviamos R5 quedó 4.º. En pocos días los demás pasaron a modelos MoE con memorias léxicas y más datos, y bajamos al 13.º. R7 es nuestra respuesta: con 0,9584 BPB sería la tercera mejor marca por participante. Fuente: \[LEADERBOARD.md\](https://github.com/cervanteslabs/parametro-golfo/blob/main/leaderboard/LEADERBOARD.md), consultado el 30-12-2026; ninguno de estos envíos está verificado aún.

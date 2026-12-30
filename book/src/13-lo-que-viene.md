@@ -1,13 +1,13 @@
 # 13. Lo que viene
 
-Lo inmediato es terminar R7: el entrenamiento completo, el examen oficial y el envío. Después, las mejoras con más evidencia son memorias léxicas más grandes y una mejor forma de mezclar las ramas de predicción.
+R7 ha terminado con 0,9584 BPB oficial. Lo inmediato es enviarlo y repetirlo con otras semillas. Después, las mejoras con más evidencia son memorias léxicas más grandes y una mejor forma de mezclar las ramas de predicción.
 
 ### Pasos inmediatos
 
-- [ ] Terminar el entrenamiento completo de R7 en Colab (A100, unas 3,3 a 4 horas)
-- [ ] Pasar el examen oficial a los cinco checkpoints
+- [x] Terminar el entrenamiento completo de R7 en Colab (A100, 2 h 40 min)
+- [x] Pasar el examen oficial a los cinco checkpoints: 0,9584 BPB
 - [ ] Preparar el envío: pesos en Hugging Face, PR de código y PR de envío
-- [ ] Repetir con otras semillas si R7 entra en el top 3, porque la organización verifica con tres
+- [ ] Repetir con otras dos semillas: R7 está en el top 3 y la organización verifica con tres
 
 ### Ideas para R8
 

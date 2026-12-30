@@ -13,7 +13,7 @@ The score is bits per byte (BPB) on a frozen held-out set of 600 documents, weig
 | Official baseline | Dense Transformer, 97.6 M params | 500 M | 1.1688 | Reference |
 | **R5** | Dense Transformer, 98 M params, copy pointer, per-document masking | 500 M | **1.0407** | Submitted ([#92](https://github.com/cervanteslabs/parametro-golfo/pull/92)), 4th place on submission day |
 | R6 | R5 + 8 ablated changes, 3 kept | — | — | Research step, not submitted |
-| **R7** | Fine-grained MoE: 217 M total / 20.7 M active params, hashed n-gram memory | 1,900 M | in progress | Full run on an A100. A 3 % compute test scored 89.6 mBPB below R5 at the same compute |
+| **R7** | Fine-grained MoE: 217 M total / 20.7 M active params, hashed n-gram memory | 1,900 M | **0.9584** | 82 mBPB below R5 (−8 %), 18 % better than the baseline. 3rd in the per-person ranking on 30 Dec 2026; submission in preparation |
 
 All numbers come from the files in [`results/`](results/).
 
@@ -23,7 +23,7 @@ All numbers come from the files in [`results/`](results/).
 |---|---|
 | [`book/`](book/) | The guide, as an [mdBook](https://rust-lang.github.io/mdBook/). Published to GitHub Pages by [`.github/workflows/book.yml`](.github/workflows/book.yml) |
 | [`golfo/`](golfo/) | All training code. `r5/`, `r6/` and `r7/` are self-contained recipes, each with a README, a FLOP budget check and correctness tests. The root files are the early R0–R4 test bench |
-| [`results/`](results/) | Summary tables only: R0–R3 comparison, the R5 official evaluation, the 23-run R6 ablation table, and the R7 test evaluation |
+| [`results/`](results/) | Summary tables only: R0–R3 comparison, the R5 official evaluation, the 23-run R6 ablation table, and the R7 test and official evaluations |
 | [`research/`](research/) | Strategy notes and literature reviews written while planning each version (Spanish) |
 
 Model weights live on Hugging Face ([lmanuxx/r5-minigolfo-s101](https://huggingface.co/lmanuxx/r5-minigolfo-s101)). Training data and checkpoints are not stored here.
