@@ -49,6 +49,10 @@ python golfo/r7/train_r7.py --nombre prueba --frac 0.03 --micro 8 # 3 % compute 
 
 Each recipe's README lists its exact commands, budget and evaluation steps.
 
+## Author
+
+Manuel Neto, Embedded Linux Developer. Website and interactive CV: [lmanuxx.github.io](https://lmanuxx.github.io)
+
 ## Credits
 
 This is my own implementation, but many ideas come from other competitors and from published work. See [NOTICE](NOTICE) for the full list.
