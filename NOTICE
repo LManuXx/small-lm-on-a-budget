@@ -1,0 +1,29 @@
+small-lm-on-a-budget
+Copyright 2026 LManuXx
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+All code in this repository was written for this project. Several ideas were taken
+from other work and reimplemented here; none of their code is copied. Credits:
+
+Parámetro MiniGolfo competitors (https://github.com/cervanteslabs/parametro-golfo, Apache-2.0)
+- Cauce (#37, #44, #48): copy pointer, smear, pair hash memory, attention gate, Muon setup.
+- Tramontana / Pícaro (ArthurOstapenko, #81, #82, #111): exact in-document n-gram branch,
+  NorMuon V4 (credited there to #67), MoE setup.
+- Brétema (rubenfb23, #75–#78).
+- Lexical SplineKAN (EduardGilM, #89): two-head copy.
+- N-gram PLE and canonical token ids (#98).
+- Cauce-MoE (#108) and machado (#131): MoE with dual load balancing.
+
+Published work
+- Muon optimizer (Keller Jordan et al.) and modded-nanogpt (MIT): value embeddings, backout,
+  logit softcap.
+- DeepSeek-V3: auxiliary-loss-free load balancing. Switch Transformer: auxiliary load loss.
+- Over-Encoding (Huang et al., 2025): summed hashed n-gram tables with prime sizes.
+- xIELU activation (Huang and Schlag, 2025).
+- ResFormer: value residual.
+- Pointer Sentinel Mixture Models (Merity et al.): copy mechanism.
+
+Competition materials
+- The tokenizer, dataset and evaluation harness belong to the Parámetro MiniGolfo organizers
+  and are not included here. Clone https://github.com/cervanteslabs/parametro-golfo to use them.

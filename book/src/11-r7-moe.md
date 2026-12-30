@@ -1,0 +1,86 @@
+# 11. R7: muchos parámetros, pocos activos
+
+R7 cambia de estrategia: en vez de un modelo denso de 98 M que lee 500 M tokens, usa un modelo de 217 M parámetros del que cada token solo activa 20,7 M, y lee 1.900 M tokens. En la prueba corta bajó 89,6 mBPB frente al control de R5, cuatro veces más que la mejor combinación de R6.
+
+### La idea: un comité de especialistas
+
+Un MoE (*Mixture of Experts*, mezcla de expertos) sustituye el MLP de cada bloque por varios MLP pequeños, los expertos, y un enrutador que decide cuáles usa cada token. Es como un hospital: no todos los médicos ven a todos los pacientes; recepción envía a cada uno a los dos especialistas que le corresponden.
+
+La ventaja encaja con las reglas (capítulo 7): el cómputo depende de los expertos que trabajan, pero el conocimiento se reparte entre todos. Tenemos la capacidad de un modelo grande al coste de uno pequeño.
+
+![Enrutado del MoE de R7: experto compartido y 2 de 32 expertos](img/moe.svg)
+
+### El MoE de R7
+
+| Elemento | Valor en R7 | Para qué |
+| --- | --- | --- |
+| Expertos por capa | 32, de 416 neuronas cada uno | Especialistas pequeños: más combinaciones posibles |
+| Expertos por token | 2 (*top-2*) | Solo esos dos cuestan cómputo |
+| Experto compartido | 1, de 448 neuronas, que usan todos los tokens | Guarda lo común (gramática básica) y libera a los demás |
+| Enrutador | Puntuación sigmoide por experto | Decide a quién va cada token |
+| Equilibrio | Sesgo autoajustable (DeepSeek-V3) y una penalización auxiliar pequeña | Evita que todos los tokens vayan a los mismos expertos |
+| Sin descartes | Cada token llega siempre a sus expertos (*dropless*) | No se pierde información cuando un experto está muy solicitado |
+
+El riesgo de un MoE es el colapso: si un experto empieza un poco mejor, el enrutador le manda más tokens, mejora más y los demás se quedan sin aprender. El sesgo autoajustable lo corrige: tras cada paso, sube un poco la puntuación de los expertos poco usados y baja la de los saturados. En la prueba en Colab, el experto más cargado recibía 1,35 veces la carga media: buen reparto.
+
+Para que sea rápido, los tokens se ordenan por experto y cada experto procesa su grupo de una vez con una operación especial de PyTorch (`grouped_mm`). Una prueba automática compara el resultado con un bucle simple experto a experto: coinciden.
+
+### Memoria léxica: tablas de n-gramas casi gratis
+
+La segunda gran pieza son seis tablas hash de unas 262.000 filas de 48 números cada una, 75 M de parámetros en total. Cada tabla responde a una pregunta del tipo «¿qué sé de esta combinación de tokens?»:
+
+| Tabla | Clave |
+| --- | --- |
+| b2 | Token anterior y token actual, tal cual |
+| c2 | Lo mismo, en forma canónica |
+| c3 | Los dos anteriores y el actual, canónicos |
+| c4 | Los tres anteriores y el actual, canónicos |
+| s2 | El de hace dos y el actual (bigrama con salto) |
+| b3 | Los dos anteriores y el actual, tal cual |
+
+La forma canónica agrupa variantes de un mismo token: «Casa», «casa» y « casa» (con espacio delante) comparten id. Así, lo que el modelo aprende en un caso sirve para los otros.
+
+Detalles que aprendimos de la investigación:
+
+- **Tamaños primos:** la tabla de pares de R5 tenía 65.536 filas, justo 4 veces el vocabulario. Eso hace que muchos pares caigan siempre en la misma fila. Con tamaños primos, las colisiones se reparten al azar.
+- **Signo ±1 por n-grama:** si dos n-gramas comparten fila, uno suma y otro resta, y sus errores tienden a anularse.
+- **PLE (*Per-Layer Embeddings*):** la memoria no solo entra al principio: cada capa lee su propia proyección, con una puerta.
+
+Como buscar una fila no multiplica nada, estos 75 M de parámetros casi no gastan cómputo. Es la misma idea que usan los dos primeros del leaderboard.
+
+### Otras piezas nuevas
+
+- **Atención más estrecha que el tronco:** el tronco tiene ancho 320, pero la atención trabaja con 256 (4 cabezas de consulta y 2 de clave y valor). Ahorra cómputo de atención, que con 1.900 M tokens se nota.
+- **Value embeddings:** dos tablas extra de vectores por token que se suman a los valores de la atención en las primeras y últimas capas. Vienen del *speedrun* modded-nanogpt.
+- **Backout:** antes de la cabeza, se resta una parte aprendida del estado de la capa 9. Quita información de bajo nivel que ya no hace falta para predecir.
+- **Las piezas ganadoras de R6:** rama de n-gramas (1), bloque enriquecido (6) y salida calibrada (7).
+- **Entrenamiento:** Muon con 5 iteraciones en el tronco y 3 en los expertos, lote de 96 filas, tasa 0,015, bajada en raíz durante el 40 % final hasta el 1 % y EMA de 0,0025.
+
+### El presupuesto de R7
+
+| Partida | Valor |
+| --- | --: |
+| Parámetros totales | 217,5 M |
+| Parámetros activos por token | 20,7 M |
+| Parámetros en tablas consultadas | 84,9 M |
+| Tokens de entrenamiento | 1.900 M (1,9 M filas) |
+| 6·N·D | 2,362 × 10¹⁷ |
+| Atención | 4,16 × 10¹⁶ |
+| Optimizador | 1,38 × 10¹⁶ |
+| **Total contado** | **2,935 × 10¹⁷** |
+
+### La prueba corta
+
+Entrenamos R7 con el mismo 3 % del cómputo que las pruebas de R6. Con ese cómputo lee 57 M tokens, casi cuatro veces más que R5 (15 M), porque cada token es mucho más barato. En la RTX 4060 tardó 22 minutos a unos 48.000 tokens por segundo.
+
+| Comparación al final de la prueba | BPB interno | Diferencia con R7 |
+| --- | --: | --: |
+| Control R5 | 1,4714 | +89,6 mBPB |
+| Mejor combinación de R6 (1+6+7) | 1,4501 | +68,3 mBPB |
+| **R7** | **1,3818** | referencia |
+
+El examen oficial sobre ese mismo checkpoint de prueba dio 1,3699 (ES 1,2327, CA 1,3796, GL 1,4406, EU 1,5641). Es una nota de un entrenamiento del 3 %, no comparable con el leaderboard, pero confirma que el modelo se carga y se evalúa sin errores con el programa oficial.
+
+### El entrenamiento completo
+
+R7 completo corre en Colab sobre una A100 de 40 GB, a unos 150.000 a 168.000 tokens por segundo y con 15 GB de memoria. Tardará entre 3,3 y 4 horas. Esperamos un resultado de entre 0,98 y 1,00 BPB, lo que nos devolvería al top 5. Es una estimación a partir de una sola semilla y de pruebas cortas: la cifra real la dará el examen.

@@ -1,0 +1,17 @@
+# Libro construido
+book/book/
+# Salidas de entrenamiento, pesos y datos (pesan GB; los pesos van a Hugging Face)
+resultados/
+*.safetensors
+*.pt
+*.bin
+*.zip
+# Clon del repositorio oficial (se clona aparte)
+repo-oficial/
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Secretos
+.env
+*.token

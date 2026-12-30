@@ -1,0 +1,16 @@
+[book]
+title = "De cero a entrenar un LLM"
+description = "Guía de cómo entrenamos modelos de lenguaje pequeños con un presupuesto fijo de cómputo, para la competición Parámetro MiniGolfo de CervantesLabs."
+authors = ["LManuXx"]
+language = "es"
+src = "src"
+
+[output.html]
+git-repository-url = "https://github.com/LManuXx/small-lm-on-a-budget"
+edit-url-template = "https://github.com/LManuXx/small-lm-on-a-budget/edit/main/book/{path}"
+site-url = "/small-lm-on-a-budget/"
+default-theme = "light"
+preferred-dark-theme = "navy"
+
+[output.html.search]
+enable = true

@@ -1,0 +1,81 @@
+{
+  "examen_version": "v1.2-2026-12-28",
+  "pesos": {
+    "es": 0.4,
+    "ca": 0.2,
+    "gl": 0.2,
+    "eu": 0.2
+  },
+  "completo": true,
+  "cortes": [
+    {
+      "corte": "ck_010",
+      "es": "1.7986145924238874",
+      "ca": "2.17427974227463",
+      "gl": "2.1403005346826927",
+      "eu": "2.345644830640582",
+      "ponderado": "2.05149085848913590",
+      "reutilizado": false,
+      "resultado_json": "ck_010/__home__manu__Documentos__proyectos__parametro-mini-golfo__resultados__ab7_r7__ck_010/results_2026-12-30T13-11-29.781511.json"
+    },
+    {
+      "corte": "ck_025",
+      "es": "1.537914595440164",
+      "ca": "1.7891793741489994",
+      "gl": "1.8155610682976668",
+      "eu": "1.9588672136920628",
+      "ponderado": "1.72788736940381140",
+      "reutilizado": false,
+      "resultado_json": "ck_025/__home__manu__Documentos__proyectos__parametro-mini-golfo__resultados__ab7_r7__ck_025/results_2026-12-30T13-13-05.667364.json"
+    },
+    {
+      "corte": "ck_050",
+      "es": "1.3697467639458494",
+      "ca": "1.5505297293871472",
+      "gl": "1.6052962853014952",
+      "eu": "1.735428693506387",
+      "ponderado": "1.52614964721734564",
+      "reutilizado": false,
+      "resultado_json": "ck_050/__home__manu__Documentos__proyectos__parametro-mini-golfo__resultados__ab7_r7__ck_050/results_2026-12-30T13-14-41.830603.json"
+    },
+    {
+      "corte": "ck_075",
+      "es": "1.2885012410650478",
+      "ca": "1.4469912514271663",
+      "gl": "1.507051329492525",
+      "eu": "1.6316743948758652",
+      "ponderado": "1.43254389158513042",
+      "reutilizado": false,
+      "resultado_json": "ck_075/__home__manu__Documentos__proyectos__parametro-mini-golfo__resultados__ab7_r7__ck_075/results_2026-12-30T13-16-18.101236.json"
+    },
+    {
+      "corte": "ck_100",
+      "es": "1.2326569193206527",
+      "ca": "1.3796093552576696",
+      "gl": "1.4406280778420189",
+      "eu": "1.5640621618477033",
+      "ponderado": "1.36992268671773944",
+      "reutilizado": false,
+      "resultado_json": "ck_100/__home__manu__Documentos__proyectos__parametro-mini-golfo__resultados__ab7_r7__ck_100/results_2026-12-30T13-17-54.705501.json",
+      "tokens": 56928000
+    }
+  ],
+  "final": {
+    "corte": "ck_100",
+    "es": "1.2326569193206527",
+    "ca": "1.3796093552576696",
+    "gl": "1.4406280778420189",
+    "eu": "1.5640621618477033",
+    "ponderado": "1.36992268671773944",
+    "reutilizado": false,
+    "resultado_json": "ck_100/__home__manu__Documentos__proyectos__parametro-mini-golfo__resultados__ab7_r7__ck_100/results_2026-12-30T13-17-54.705501.json",
+    "tokens": 56928000
+  },
+  "metadatos_run": {
+    "semilla": 101,
+    "parametros": 217472500,
+    "tokens": 56928000,
+    "flops_6nd": 236234196769536000
+  },
+  "avisos": []
+}

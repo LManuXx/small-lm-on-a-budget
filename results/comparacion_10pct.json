@@ -1,0 +1,50 @@
+{
+ "barrido_lr": {
+  "1.5e-3": 1.4497,
+  "3e-3": 1.3972,
+  "6e-3": 1.4008
+ },
+ "lr": "3e-3",
+ "runs": {
+  "R0 baseline oficial (AdamW 6e-4, coseno)": {
+   "parametros": 97638912,
+   "tokens": 49920000,
+   "bpb_es": 1.926,
+   "bpb_ca": 2.2683,
+   "bpb_gl": 2.1545,
+   "bpb_eu": 2.2101,
+   "bpb_ponderado": 2.097,
+   "segundos": 1944
+  },
+  "R1 baseline + Muon WSD": {
+   "parametros": 97638912,
+   "tokens": 49920000,
+   "bpb_es": 1.3281,
+   "bpb_ca": 1.4188,
+   "bpb_gl": 1.4657,
+   "bpb_eu": 1.4576,
+   "bpb_ponderado": 1.3997,
+   "segundos": 1976
+  },
+  "R2 Qwen 50M + Muon WSD": {
+   "parametros": 50150528,
+   "tokens": 97280000,
+   "bpb_es": 1.2182,
+   "bpb_ca": 1.2524,
+   "bpb_gl": 1.327,
+   "bpb_eu": 1.3051,
+   "bpb_ponderado": 1.2642,
+   "segundos": 2340
+  },
+  "R3 Qwen 50M + Muon + pesos por lengua (tau 0,5)": {
+   "parametros": 50150528,
+   "tokens": 97280000,
+   "bpb_es": 1.2355,
+   "bpb_ca": 1.2357,
+   "bpb_gl": 1.3188,
+   "bpb_eu": 1.2806,
+   "bpb_ponderado": 1.2612,
+   "segundos": 2340
+  }
+ }
+}
