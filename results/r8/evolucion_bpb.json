@@ -1,0 +1,81 @@
+{
+  "examen_version": "v1.2-2026-12-28",
+  "pesos": {
+    "es": 0.4,
+    "ca": 0.2,
+    "gl": 0.2,
+    "eu": 0.2
+  },
+  "completo": true,
+  "cortes": [
+    {
+      "corte": "ck_010",
+      "es": "1.139641208826119",
+      "ca": "1.2774811599072609",
+      "gl": "1.3330821880647699",
+      "eu": "1.4541889349564383",
+      "ponderado": "1.26880694011614142",
+      "reutilizado": false,
+      "resultado_json": "ck_010/__content__drive__MyDrive__parametro-mini-golfo__resultados__r8_s101__ck_010/results_2026-12-30T22-29-46.422665.json"
+    },
+    {
+      "corte": "ck_025",
+      "es": "0.9964546266589379",
+      "ca": "1.1119654742724727",
+      "gl": "1.1672340730957051",
+      "eu": "1.2767374350766523",
+      "ponderado": "1.10976924715254118",
+      "reutilizado": false,
+      "resultado_json": "ck_025/__content__drive__MyDrive__parametro-mini-golfo__resultados__r8_s101__ck_025/results_2026-12-30T22-30-52.602469.json"
+    },
+    {
+      "corte": "ck_050",
+      "es": "0.943580200690422",
+      "ca": "1.0485185272891273",
+      "gl": "1.1038685135138815",
+      "eu": "1.2051679776819548",
+      "ponderado": "1.04894308397316152",
+      "reutilizado": false,
+      "resultado_json": "ck_050/__content__drive__MyDrive__parametro-mini-golfo__resultados__r8_s101__ck_050/results_2026-12-30T22-31-59.326965.json"
+    },
+    {
+      "corte": "ck_075",
+      "es": "0.9147627208715992",
+      "ca": "1.0135073578354294",
+      "gl": "1.0695152175231197",
+      "eu": "1.1653627660613466",
+      "ponderado": "1.01558215663261882",
+      "reutilizado": false,
+      "resultado_json": "ck_075/__content__drive__MyDrive__parametro-mini-golfo__resultados__r8_s101__ck_075/results_2026-12-30T22-35-21.002190.json"
+    },
+    {
+      "corte": "ck_100",
+      "es": "0.8956468720313023",
+      "ca": "0.9895030267797548",
+      "gl": "1.0465289456712477",
+      "eu": "1.1381887229366938",
+      "ponderado": "0.99310288789006018",
+      "reutilizado": false,
+      "resultado_json": "ck_100/__content__drive__MyDrive__parametro-mini-golfo__resultados__r8_s101__ck_100/results_2026-12-30T22-36-26.945861.json",
+      "tokens": 749952000
+    }
+  ],
+  "final": {
+    "corte": "ck_100",
+    "es": "0.8956468720313023",
+    "ca": "0.9895030267797548",
+    "gl": "1.0465289456712477",
+    "eu": "1.1381887229366938",
+    "ponderado": "0.99310288789006018",
+    "reutilizado": false,
+    "resultado_json": "ck_100/__content__drive__MyDrive__parametro-mini-golfo__resultados__r8_s101__ck_100/results_2026-12-30T22-36-26.945861.json",
+    "tokens": 749952000
+  },
+  "metadatos_run": {
+    "semilla": 101,
+    "parametros": 490288032,
+    "tokens": 749952000,
+    "flops_6nd": 265807851208704000
+  },
+  "avisos": []
+}

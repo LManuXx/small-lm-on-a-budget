@@ -1,6 +1,6 @@
 # 11. R7: muchos parámetros, pocos activos
 
-R7 cambia de estrategia: en vez de un modelo denso de 98 M que lee 500 M tokens, usa un modelo de 217 M parámetros del que cada token solo activa 20,7 M, y lee 1.900 M tokens. En la prueba corta bajó 89,6 mBPB frente al control de R5, cuatro veces más que la mejor combinación de R6. El entrenamiento completo dio **0,9584 BPB** en el examen oficial, 82 mBPB menos que R5.
+R7 cambia de estrategia: en vez de un modelo denso de 98 M que lee 500 M tokens, usa un modelo de 217 M parámetros del que cada token solo activa 20,7 M, y lee 1.900 M tokens. En la prueba corta bajó 89,6 mBPB frente al control de R5, cuatro veces más que la mejor combinación de R6. El entrenamiento completo dio **0,9584 BPB** en el examen oficial, 82 mBPB menos que R5, aunque una regla nueva lo dejó fuera de la clasificación.
 
 ### La idea: un comité de especialistas
 
@@ -85,7 +85,7 @@ El examen oficial sobre ese mismo checkpoint de prueba dio 1,3699 (ES 1,2327, CA
 
 R7 completo se entrenó en Colab sobre una A100 de 40 GB: 19.791 pasos y 1.900 M tokens en 2 h 40 min, a unos 205.000 tokens por segundo y con 24 GB de memoria. El reparto entre expertos se mantuvo sano todo el rato: el experto más cargado nunca pasó de 2,1 veces la media.
 
-**Resultado oficial: 0,9584 BPB.** Son 82 mBPB menos que R5 (1,0407), un 8 % mejor, y un 18 % mejor que el baseline (1,1688). Por lengua: castellano 0,8655, catalán 0,9537, gallego 1,0095 y euskera 1,0976. El 30 de diciembre de 2026 era la tercera mejor marca por participante.
+**Resultado oficial: 0,9584 BPB.** Son 82 mBPB menos que R5 (1,0407), un 8 % mejor, y un 18 % mejor que el baseline (1,1688). Por lengua: castellano 0,8655, catalán 0,9537, gallego 1,0095 y euskera 1,0976. Ese día habría sido la tercera mejor marca por participante, pero la organización limitó los datos a las 500.000 primeras filas y R7, con 1,9 M, quedó fuera de la clasificación (capítulo 12).
 
 | Corte | Validación interna R7 | Interna R5 | Diferencia | Examen oficial R7 |
 |---|---:|---:|---:|---:|

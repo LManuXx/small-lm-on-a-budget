@@ -7,7 +7,7 @@ Parámetro MiniGolfo es una competición abierta de [CervantesLabs](https://gith
 | Regla | Valor |
 | --- | --- |
 | Cómputo máximo | 3 × 10¹⁷ FLOPs por entrenamiento |
-| Datos | El mismo dataset para todos, en el mismo orden. Cada ejecución usa el prefijo que necesite |
+| Datos | El mismo dataset para todos, en el mismo orden. Desde el 30-12-2026, como máximo las 500.000 primeras filas (unos 500 M tokens); se pueden repetir declarándolo |
 | Tokenizador | `spanislm-16k-baseline`, obligatorio |
 | Contexto | 1.000 tokens al entrenar y al evaluar |
 | Checkpoints | Al 10, 25, 50, 75 y 100 % del cómputo |
@@ -34,15 +34,15 @@ Como los boletines oficiales tienen frases y fórmulas que se repiten dentro del
 
 ### El leaderboard
 
-Así estaba la cabeza de la clasificación el 30-12-2026, mañana:
+Así estaba la cabeza de la clasificación por participante el 31-12-2026, ya con la regla de las 500.000 filas:
 
 | Puesto | Envío | BPB ponderado | Idea principal |
 | --: | --- | --: | --- |
-| 1 | [machado (#131)](https://github.com/cervanteslabs/parametro-golfo/pull/131) | 0,9393 | MoE de 48 expertos, 25,9 M activos de 330 M, memoria léxica, 1.888 M tokens |
-| 2 | [engram-moe-20m (#124)](https://github.com/cervanteslabs/parametro-golfo/pull/124) | 0,9430 | MoE de 48 expertos, 19,9 M activos, memoria léxica tipo Engram, 1.953 M tokens |
-| 3 | [picaro-v2 (#111)](https://github.com/cervanteslabs/parametro-golfo/pull/111) | 0,9665 | MoE de 16 expertos, 1.000 M tokens |
-| 4 | [morfmore-v2-1000 (#126)](https://github.com/cervanteslabs/parametro-golfo/pull/126) | 0,9787 | Grupos de 96 expertos por profundidad, embeddings morfológicos |
-| 5 | [cauce-moe16 (#108)](https://github.com/cervanteslabs/parametro-golfo/pull/108) | 1,0130 | MoE de 16 expertos |
-| 13 | **r5-copia-docmask (#92), nosotros** | **1,0407** | Transformer denso de 98 M con copia, 500 M tokens |
+| 1 | [moe128-sobre-alberti-v4 (#212)](https://github.com/cervanteslabs/parametro-golfo/pull/212) | 0,9485 | alberti-v4 con 128 expertos pequeños, top-6 |
+| 2 | [alberti-v4 (#193)](https://github.com/cervanteslabs/parametro-golfo/pull/193) | 0,9534 | MoE de 18 capas, memoria léxica y punteros de copia, 1,53 vueltas |
+| 3 | [picaro-v3 (#170)](https://github.com/cervanteslabs/parametro-golfo/pull/170) | 0,9597 | MoE de 48 expertos, 1,5 vueltas, memoria discreta |
+| 4 | [llull-v2 (#198)](https://github.com/cervanteslabs/parametro-golfo/pull/198) | 0,9632 | machado-eco a 18 capas, con Engram y dropout en las tablas |
+| 5 | [telar-v1 (#235)](https://github.com/cervanteslabs/parametro-golfo/pull/235) | 0,9643 | Dos flujos residuales, MoE de 48 expertos y memoria léxica por bytes |
+| 6 | **r9-moe-mosaico (#238), nosotros** | **0,9700** | MoE con memoria léxica, Memory Mosaics y AdEMAMix (capítulo 12) |
 
-Cuando enviamos R5 quedó 4.º. En pocos días los demás pasaron a modelos MoE con memorias léxicas y más datos, y bajamos al 13.º. R7 es nuestra respuesta: con 0,9584 BPB sería la tercera mejor marca por participante. Fuente: \[LEADERBOARD.md\](https://github.com/cervanteslabs/parametro-golfo/blob/main/leaderboard/LEADERBOARD.md), consultado el 30-12-2026; ninguno de estos envíos está verificado aún.
+Cuando enviamos R5 quedó 4.º. En pocos días los demás pasaron a modelos MoE con memorias léxicas y más datos, y bajamos al 13.º. R7 (0,9584) habría sido el 3.º, pero el 30-12-2026 la organización limitó los datos a 500.000 filas y quedó fuera de la clasificación. R8 (0,9931) fue nuestra primera marca con la regla nueva y R9 (0,9700) la mejora. Fuente: \[LEADERBOARD.md\](https://github.com/cervanteslabs/parametro-golfo/blob/main/leaderboard/LEADERBOARD.md), consultado el 31-12-2026; ninguno de estos envíos está verificado aún.

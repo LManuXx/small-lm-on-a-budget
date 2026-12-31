@@ -21,11 +21,12 @@
 - [9. Nuestro recorrido: de R1 a R5](09-r1-a-r5.md)
 - [10. R6: ocho mejoras probadas una a una](10-r6.md)
 - [11. R7: muchos parámetros, pocos activos](11-r7-moe.md)
+- [12. R8 y R9: solo 500.000 filas](12-r8-r9.md)
 
 # Método y futuro
 
-- [12. Cómo experimentamos sin engañarnos](12-metodo.md)
-- [13. Lo que viene](13-lo-que-viene.md)
+- [13. Cómo experimentamos sin engañarnos](13-metodo.md)
+- [14. Lo que viene](14-lo-que-viene.md)
 
 ---
 

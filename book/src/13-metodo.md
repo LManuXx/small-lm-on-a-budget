@@ -1,4 +1,4 @@
-# 12. Cómo experimentamos sin engañarnos
+# 13. Cómo experimentamos sin engañarnos
 
 Un entrenamiento completo cuesta horas y dinero, así que casi todas las decisiones se toman con pruebas cortas. El método consiste en que esas pruebas digan la verdad: comparar solo lo comparable, medir el ruido y comprobar que nada hace trampa.
 

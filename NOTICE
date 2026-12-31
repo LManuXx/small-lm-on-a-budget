@@ -14,6 +14,8 @@ Parámetro MiniGolfo competitors (https://github.com/cervanteslabs/parametro-gol
 - Lexical SplineKAN (EduardGilM, #89): two-head copy.
 - N-gram PLE and canonical token ids (#98).
 - Cauce-MoE (#108) and machado (#131): MoE with dual load balancing.
+- alberti-v3 (#159): character affix lexical tables (lex_v6).
+- picaro-v3 (#170): 1.5 epochs with lexical-table dropout under the 500,000-row rule.
 
 Published work
 - Muon optimizer (Keller Jordan et al.) and modded-nanogpt (MIT): value embeddings, backout,
@@ -23,6 +25,9 @@ Published work
 - xIELU activation (Huang and Schlag, 2025).
 - ResFormer: value residual.
 - Pointer Sentinel Mixture Models (Merity et al.): copy mechanism.
+- Memory Mosaics (Zhang et al., 2024, arXiv:2405.06394): key shifted to the previous token.
+- AdEMAMix (Pagliardini, Ablin and Grangier, 2024, arXiv:2409.03449).
+- Scalable-Softmax (Nakanishi, 2025), via modded-nanogpt.
 
 Competition materials
 - The tokenizer, dataset and evaluation harness belong to the Parámetro MiniGolfo organizers
