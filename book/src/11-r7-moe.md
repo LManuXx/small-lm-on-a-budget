@@ -42,8 +42,8 @@ La forma canónica agrupa variantes de un mismo token: «Casa», «casa» y « c
 
 Detalles que aprendimos de la investigación:
 
-- **Tamaños primos:** la tabla de pares de R5 tenía 65.536 filas, justo 4 veces el vocabulario. Eso hace que muchos pares caigan siempre en la misma fila. Con tamaños primos, las colisiones se reparten al azar.
-- **Signo ±1 por n-grama:** si dos n-gramas comparten fila, uno suma y otro resta, y sus errores tienden a anularse.
+- **Tamaños primos:** la tabla de pares de R5 tenía 65.536 filas, justo 4 veces el vocabulario. Eso hace que muchos pares caigan siempre en la misma fila. Un tamaño primo evita algunos patrones periódicos, aunque sigue habiendo colisiones.
+- **Signo ±1 por n-grama:** si dos n-gramas comparten fila, pueden recibir signos diferentes, y sus errores tienden a anularse.
 - **PLE (*Per-Layer Embeddings*):** la memoria no solo entra al principio: cada capa lee su propia proyección, con una puerta.
 
 Como buscar una fila no multiplica nada, estos 75 M de parámetros casi no gastan cómputo. Es la misma idea que usan los dos primeros del leaderboard.
@@ -76,7 +76,7 @@ Entrenamos R7 con el mismo 3 % del cómputo que las pruebas de R6. Con ese cómp
 | Comparación al final de la prueba | BPB interno | Diferencia con R7 |
 | --- | --: | --: |
 | Control R5 | 1,4714 | +89,6 mBPB |
-| Mejor combinación de R6 (1+6+7) | 1,4501 | +68,3 mBPB |
+| Combinación de R6 (1+6+7) | 1,4501 | +68,3 mBPB |
 | **R7** | **1,3818** | referencia |
 
 El examen oficial sobre ese mismo checkpoint de prueba dio 1,3699 (ES 1,2327, CA 1,3796, GL 1,4406, EU 1,5641). Es una nota de un entrenamiento del 3 %, no comparable con el leaderboard, pero confirma que el modelo se carga y se evalúa sin errores con el programa oficial.
@@ -101,3 +101,15 @@ Dos lecciones:
 - **La validación interna predice bien el examen.** El examen oficial salió unos 11 mBPB por encima de la validación interna, la misma distancia que en R5. Con esa regla predijimos 0,959 a partir de la cifra interna, y salió 0,9584.
 
 Todos los números están en [`results/r7/tabla_bpb.md`](https://github.com/LManuXx/small-lm-on-a-budget/blob/main/results/r7/tabla_bpb.md).
+
+## Enrutar sin confundir selección y mezcla
+
+Para seguir una decisión de R7, reduce los 32 especialistas a cuatro. Las puntuaciones tras la sigmoide son 0,8, 0,6, 0,5 y 0,1. Con dos plazas entrarían los dos primeros. Si el tercero recibe un sesgo de balanceo de 0,2, entra en lugar del segundo. En el [enrutador del proyecto](https://github.com/LManuXx/small-lm-on-a-budget/blob/main/golfo/r8/modeling_r8.py) el sesgo interviene en la selección. Los pesos de la mezcla se calculan con las puntuaciones originales.
+
+Para los elegidos, el total es 0,8 + 0,5 = 1,3. Sus pesos normalizados valen 8/13 y 5/13. Si devuelven respectivamente (13, 0) y (0, 13), la mezcla vale (8, 5) antes de escalas adicionales y de sumar el experto compartido. El enrutador puede repartir oportunidades de entrenamiento sin sumar ese incentivo al contenido de cada respuesta.
+
+### Medir la carga
+
+Con 96 tokens y dos plazas se reparten 192 asignaciones. Si hay 32 expertos, la media es 6. Un experto con 15 asignaciones soporta 2,5 veces la media. Repite el cálculo por capa y por lengua. Un promedio global equilibrado podría esconder una capa en la que casi todo el euskera pasa por el mismo par.
+
+**Experimento mental.** Si todos los expertos devuelven exactamente el mismo vector, cambiar la selección manteniendo pesos normalizados deja intacta la mezcla. Ver rutas distintas prueba que hay reparto de trabajo. Para comprobar especialización, mide además cuánto empeora la pérdida al sustituir al experto elegido por otro en ejemplos reservados.

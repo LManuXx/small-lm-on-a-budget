@@ -24,7 +24,7 @@
 | Experto | Uno de los MLP pequeños de un MoE |
 | FLOP | Una operación aritmética con decimales |
 | GQA | Atención en la que varias cabezas de consulta comparten claves y valores |
-| Gradiente | Dirección en la que mover cada parámetro para bajar la pérdida |
+| Gradiente | Vector de derivadas parciales de la pérdida con respecto a los parámetros |
 | Hash (tabla) | Tabla en la que la fila se calcula a partir de la clave con una fórmula; dos claves pueden caer en la misma fila (colisión) |
 | LLM | *Large Language Model*: modelo de lenguaje grande |
 | Logit | Puntuación sin normalizar de cada token, antes de la softmax |
@@ -42,7 +42,7 @@
 | Pérdida (*loss*) | Media de la sorpresa del modelo ante los tokens reales |
 | PLE | *Per-Layer Embeddings*: cada capa recibe su propia lectura de la memoria |
 | Residual (conexión) | Cada bloque suma una corrección al vector en lugar de sustituirlo |
-| RMSNorm | Reescalado del vector para que su tamaño medio sea 1 |
+| RMSNorm | Normalización por la raíz de la media de cuadrados, con estabilización numérica |
 | RoPE | Codificación de la posición mediante rotaciones de consultas y claves |
 | Semilla | Número que fija el azar inicial; repetir con otra semilla mide el ruido |
 | Softmax | Función que convierte logits en probabilidades que suman 100 % |
@@ -55,3 +55,27 @@
 | WSD | Calendario de tasa de aprendizaje: calentamiento, fase estable y bajada final |
 | xIELU | Función de activación con parámetros aprendidos |
 | z-loss | Penalización que evita que los logits crezcan demasiado |
+
+## Laboratorios y seminario
+
+| Término | Significado |
+|---|---|
+| Bigrama | Dos piezas consecutivas. Un predictor de bigramas usa la primera para estimar la segunda |
+| Bootstrap | Remuestreo con reemplazo para explorar la variabilidad de una estimación |
+| Caché KV | Claves y valores conservados para reutilizarlos durante la generación |
+| Calibración | Correspondencia entre la confianza anunciada y la frecuencia de acierto |
+| Colisión | Dos claves distintas acceden a la misma fila de una tabla |
+| Corpus | Conjunto de textos utilizado para entrenar o evaluar |
+| DPO | Entrenamiento con preferencias entre respuestas y un modelo de referencia |
+| Dropout | Desactivación aleatoria de componentes durante el entrenamiento |
+| Época | Una pasada por el conjunto de entrenamiento |
+| Inferencia | Uso de los pesos aprendidos para calcular predicciones |
+| Latencia | Tiempo que transcurre hasta obtener un resultado |
+| LoRA | Adaptación mediante una corrección matricial de rango reducido |
+| MoE top-k | Selección de k expertos enrutados por token |
+| Perplejidad | Exponencial de la pérdida media en nats por token |
+| Prefill | Procesamiento inicial de los tokens de entrada antes de generar |
+| RAG | Generación condicionada por pasajes recuperados de una colección |
+| SFT | Ajuste supervisado a partir de demostraciones de respuestas deseadas |
+| Sigmoide | Función que lleva una puntuación real al intervalo entre cero y uno |
+| Temperatura | Divisor positivo de los logits que regula la concentración de probabilidades |

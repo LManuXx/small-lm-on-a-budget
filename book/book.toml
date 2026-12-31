@@ -6,6 +6,8 @@ language = "es"
 src = "src"
 
 [output.html]
+additional-js = ["curso.js"]
+additional-css = ["curso.css"]
 git-repository-url = "https://github.com/LManuXx/small-lm-on-a-budget"
 edit-url-template = "https://github.com/LManuXx/small-lm-on-a-budget/edit/main/book/{path}"
 site-url = "/small-lm-on-a-budget/"

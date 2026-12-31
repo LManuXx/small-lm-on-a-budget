@@ -1,0 +1,22 @@
+.laboratorio:not(:empty), main details {
+    border: 1px solid var(--table-border-color);
+    border-left: .3rem solid var(--links);
+    border-radius: .5rem;
+    background: var(--quote-bg);
+    padding: 1em;
+    margin: 1.5em 0;
+}
+.laboratorio label, main summary { font-weight: 600 }
+.laboratorio input { width: 100%; margin: 1em 0; accent-color: var(--links) }
+.laboratorio output { display: block; font-variant-numeric: tabular-nums }
+.laboratorio meter { width: 55%; margin: 0 .7em }
+.laboratorio button {
+    background: transparent; color: var(--links); border: 1px solid currentColor;
+    border-radius: .35em; padding: .4em .8em; margin-top: 1em; font: inherit;
+}
+.laboratorio button, main summary { cursor: pointer }
+main img[src*="img/"] { display: block; width: 100%; border-radius: .5em; margin: 1.5em auto }
+@media print {
+    .laboratorio { display: none }
+    main img, main tr { break-inside: avoid }
+}

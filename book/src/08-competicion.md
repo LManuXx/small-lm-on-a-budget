@@ -45,4 +45,22 @@ Así estaba la cabeza de la clasificación por participante el 31-12-2026, ya co
 | 5 | [telar-v1 (#235)](https://github.com/cervanteslabs/parametro-golfo/pull/235) | 0,9643 | Dos flujos residuales, MoE de 48 expertos y memoria léxica por bytes |
 | 6 | **r9-moe-mosaico (#238), nosotros** | **0,9700** | MoE con memoria léxica, Memory Mosaics y AdEMAMix (capítulo 12) |
 
-Cuando enviamos R5 quedó 4.º. En pocos días los demás pasaron a modelos MoE con memorias léxicas y más datos, y bajamos al 13.º. R7 (0,9584) habría sido el 3.º, pero el 30-12-2026 la organización limitó los datos a 500.000 filas y quedó fuera de la clasificación. R8 (0,9931) fue nuestra primera marca con la regla nueva y R9 (0,9700) la mejora. Fuente: \[LEADERBOARD.md\](https://github.com/cervanteslabs/parametro-golfo/blob/main/leaderboard/LEADERBOARD.md), consultado el 31-12-2026; ninguno de estos envíos está verificado aún.
+Cuando enviamos R5 quedó 4.º. En pocos días los demás pasaron a modelos MoE con memorias léxicas y más datos, y bajamos al 13.º. R7 (0,9584) habría sido el 3.º, pero el 30-12-2026 la organización limitó los datos a 500.000 filas y quedó fuera de la clasificación. R8 (0,9931) fue nuestra primera marca con la regla nueva y R9 (0,9700) la mejora. Fuente: [LEADERBOARD.md](https://github.com/cervanteslabs/parametro-golfo/blob/main/leaderboard/LEADERBOARD.md), consultado el 31-12-2026; ninguno de estos envíos está verificado aún.
+
+## Construir una fila diminuta
+
+![Una secuencia El sol sale EOS produce tres parejas desplazadas](img/fila.svg)
+
+Escribe cuatro tarjetas y coloca una copia de la fila debajo, desplazada un lugar a la izquierda. Arriba lees «El», «sol», «sale». Abajo lees «sol», «sale», fin. La red recibe las tres primeras tarjetas a la vez. La máscara causal garantiza que la primera posición solo vea «El». La segunda podrá usar «El sol» incluso si la primera predicción fue incorrecta. Esta práctica se llama *teacher forcing*.
+
+Durante la generación, en cambio, un error pasa a formar parte de la entrada siguiente. Para medir ese efecto puedes guardar dos continuaciones del mismo comienzo, una con prefijos reales y otra alimentada por las propias decisiones del modelo. Solo la primera sigue la trayectoria del documento de referencia en cada paso.
+
+### Tres incógnitas distintas
+
+| Pregunta | Herramienta | Riesgo |
+|---|---|---|
+| ¿Está aprendiendo? | Pérdida en los lotes de entrenamiento | Puede memorizar |
+| ¿Qué variante elijo? | Validación interna reservada | Podemos adaptar nuestras decisiones a esa muestra |
+| ¿Qué resultado comunico? | Evaluación final con protocolo fijado | Consultarla repetidamente la convierte en otra validación |
+
+**Ejercicio de auditoría.** Dos filas tienen números distintos pero la primera acaba a mitad de una noticia y la segunda continúa esa noticia. ¿Basta con reservar la segunda? Para una prueba de generalización a documentos nuevos, separa por documento antes de crear ventanas o excluye los documentos que atraviesan la frontera. En una competición conserva el orden exigido y registra qué filas quedan excluidas de tu prueba interna.

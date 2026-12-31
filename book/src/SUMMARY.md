@@ -7,7 +7,7 @@
 - [1. Qué es un modelo de lenguaje](01-modelo-de-lenguaje.md)
 - [2. Tokens y tokenizador](02-tokens.md)
 - [3. Cómo se mide: pérdida y bits por byte](03-medida-bpb.md)
-- [4. Redes neuronales, lo justo](04-redes-neuronales.md)
+- [4. Redes neuronales y álgebra con ejemplos](04-redes-neuronales.md)
 
 # El motor
 
@@ -27,6 +27,31 @@
 
 - [13. Cómo experimentamos sin engañarnos](13-metodo.md)
 - [14. Lo que viene](14-lo-que-viene.md)
+
+# Laboratorios e inferencia
+
+- [15. Tu primer modelo sin GPU](15-bigramas.md)
+- [16. Entrena una red y comprueba su gradiente](16-red.md)
+- [17. Generación, temperatura y calibración](17-generacion.md)
+- [18. Inferencia, memoria y velocidad](18-sistemas.md)
+
+# Del modelo al asistente
+
+- [19. Ajuste supervisado, LoRA y DPO](19-adaptacion.md)
+- [20. Recuperación y citas con RAG](20-rag.md)
+- [21. Evaluar capacidades más allá del BPB](21-evaluacion.md)
+
+# Seminario de investigación
+
+- [22. Cuánto vale repetir un token](22-datos.md)
+- [23. Engram y memoria condicional](23-memoria.md)
+- [24. Puertas de atención](24-puertas.md)
+- [25. Granularidad de los expertos](25-expertos.md)
+- [26. AdEMAMix y Muon](26-optimizacion.md)
+
+# Proyecto final
+
+- [27. Auditar R9 y diseñar R10](27-proyecto.md)
 
 ---
 

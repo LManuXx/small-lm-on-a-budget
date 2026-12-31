@@ -2,7 +2,7 @@
 
 Training the best small language model I can for Spanish, Catalan, Galician and Basque under a hard compute cap of **3 × 10¹⁷ FLOPs**. Built for [Parámetro MiniGolfo](https://github.com/cervanteslabs/parametro-golfo), an open pre-training competition run by CervantesLabs.
 
-**Read the book:** [De cero a entrenar un LLM](https://lmanuxx.github.io/small-lm-on-a-budget/) (in Spanish) explains, from zero, how an LLM works, how training is measured and budgeted, and every change I tried, including the ones that made things worse.
+**Read the book:** [De cero a entrenar un LLM](https://lmanuxx.github.io/small-lm-on-a-budget/) (in Spanish) includes 27 chapters, interactive experiments, four Python labs and a research seminar. It explains, from zero, how an LLM works, how training is measured and budgeted, and every change I tried, including the ones that made things worse.
 
 ## Results
 

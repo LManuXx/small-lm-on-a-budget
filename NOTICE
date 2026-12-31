@@ -26,7 +26,7 @@ Published work
 - ResFormer: value residual.
 - Pointer Sentinel Mixture Models (Merity et al.): copy mechanism.
 - Memory Mosaics (Zhang et al., 2024, arXiv:2405.06394): key shifted to the previous token.
-- AdEMAMix (Pagliardini, Ablin and Grangier, 2024, arXiv:2409.03449).
+- AdEMAMix (Pagliardini, Ablin and Grangier, 2024, arXiv:2409.03137).
 - Scalable-Softmax (Nakanishi, 2025), via modded-nanogpt.
 
 Competition materials

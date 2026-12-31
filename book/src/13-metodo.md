@@ -4,14 +4,16 @@ Un entrenamiento completo cuesta horas y dinero, así que casi todas las decisio
 
 ### Ablaciones: cambiar una cosa cada vez
 
-Una ablación es un entrenamiento idéntico al de referencia salvo en una pieza. Si el resultado cambia, la causa es esa pieza. Nuestras reglas:
+Una ablación es un entrenamiento idéntico al de referencia salvo en una pieza. La diferencia estima su efecto en esa configuración, con incertidumbre. Nuestras reglas:
 
 1. **Mismo cómputo:** todas las pruebas gastan el 3 % del presupuesto. No se compara por pasos ni por tiempo.
 2. **Misma semilla y mismos datos:** el azar inicial y el orden del texto son iguales.
 3. **Un control en cada tanda:** el modelo de referencia se vuelve a entrenar en las mismas condiciones.
-4. **Medir el ruido:** repetimos el control con otra semilla. Diferencias de 1 a 2 mBPB son ruido; solo creemos en cambios mayores.
+4. **Medir el ruido:** repetimos el control con otra semilla. Usamos 1 a 2 mBPB como referencia práctica para decidir qué repetir.
 5. **Confirmar lo que gana:** la mejor combinación se repite con otra semilla antes de adoptarla.
 6. **Combinar al final:** probar piezas sueltas y luego las ganadoras juntas. Como vimos en R6, el conjunto puede comportarse distinto de la suma.
+
+![La receta se elige antes de la confirmación y del examen](img/ensayo.svg)
 
 ### Los límites de las pruebas cortas
 
@@ -43,3 +45,17 @@ Las diferencias pequeñas que aparecen son errores de redondeo normales en cálc
 ### El presupuesto se comprueba solo
 
 El programa de entrenamiento calcula los FLOPs de cada parte antes de empezar y se niega a arrancar si superan 3 × 10¹⁷. Así ninguna mejora puede saltarse la regla sin que nos demos cuenta.
+
+## Separar dos fuentes de incertidumbre
+
+Aunque congelásemos los pesos, otra colección de documentos podría cambiar la nota. Aunque congelásemos los documentos, otra inicialización podría producir otros pesos. Remuestrear documentos aborda la primera pregunta. Reentrenar con otras semillas aborda la segunda.
+
+Para comparar A y B en el mismo examen guarda una fila por documento con lengua, bytes, bits de A y bits de B. Dentro de cada lengua extrae con reemplazo tantos documentos como había. Cada extracción arrastra **las dos** puntuaciones del mismo documento. Suma bits y bytes antes de dividir, combina las cuatro lenguas y guarda B menos A. Repite, por ejemplo, 2.000 veces. Ordena las diferencias y consulta los percentiles 2,5 y 97,5 para un intervalo descriptivo de bootstrap. Si varias noticias reproducen el mismo original, considera remuestrear grupos completos.
+
+Los JSON publicados contienen promedios por lengua y corte. A partir de ellos no podemos reconstruir la variación por documento. El [proyecto final](27-proyecto.md) propone una alternativa reproducible con los datos disponibles.
+
+### El precio de probar muchas ideas
+
+Si cada una de veinte pruebas independientes tuviera una probabilidad de 0,05 de producir una falsa alarma, la probabilidad de al menos una sería 1 − 0,95²⁰ ≈ 64 %. Las variantes reales comparten datos y arquitectura, así que este cálculo ilustra el riesgo y no estima el error concreto de R6.
+
+**Decisión práctica.** Elige en una validación de desarrollo. Después congela receta, criterio de éxito y número de repeticiones. Informa de los resultados de todas las semillas previstas, incluso si la primera ya parece concluyente.

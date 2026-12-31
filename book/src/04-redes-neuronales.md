@@ -1,4 +1,4 @@
-# 4. Redes neuronales, lo justo
+# 4. Redes neuronales y álgebra con ejemplos
 
 Una red neuronal es una función con muchos números ajustables (los parámetros) que transforma una lista de números de entrada en otra de salida. Aprender es encontrar los valores de esos parámetros que hacen buenas predicciones.
 
@@ -31,3 +31,19 @@ Si la red solo multiplicara matrices, todo el conjunto equivaldría a una sola m
 ### De vector a probabilidades: la softmax
 
 Al final, el modelo produce un número por cada uno de los 16.384 tokens: los *logits*. La función softmax los convierte en probabilidades que suman 100 %: eleva *e* a cada logit y divide por la suma. Un logit alto da mucha probabilidad; uno bajo, casi ninguna.
+
+## Una neurona que puedes calcular en papel
+
+Supón que hemos representado un contexto con x = (2, −1). Una neurona tiene dos pesos (3, 4) y un desplazamiento fijo durante esta predicción, llamado **sesgo**, de −1. Primero hace el producto escalar, 2 × 3 + (−1) × 4 = 2. Suma el sesgo y obtiene 1. ReLU deja pasar ese 1. Otra neurona con pesos (0, 2) y sesgo 0 obtiene −2 y devuelve 0. Juntas construyen el vector (1, 0).
+
+En una matriz agrupamos los pesos de cada neurona en una fila. Dos neuronas que reciben dos entradas requieren cuatro pesos y, si los usamos, dos sesgos. Con una entrada por columna escribimos y = Wx + b. En código es habitual ordenar los ejemplos por filas y calcular X por la transpuesta de W. Transponer intercambia filas y columnas y permite aplicar la misma operación a todo el lote.
+
+**Por qué importa el orden.** ReLU(2 − 3) vale 0. ReLU(2) − ReLU(3) vale −1. La activación cambia qué combinaciones se conservan. Si eliminamos las activaciones, dos matrices consecutivas A y B se pueden sustituir por su producto BA. El sesgo solo añade otro desplazamiento.
+
+### De los logits a una decisión
+
+Usa dos logits, ln(3) y 0. Sus exponenciales son 3 y 1. Dividir cada una por 4 da 75 % y 25 %. Sumar 100 a ambos multiplica numerador y denominador por el mismo factor, que se cancela. Para evitar desbordamiento se resta el máximo antes de tomar exponenciales. Al menos una exponencial valdrá 1 y ninguna será mayor.
+
+<div class="laboratorio" data-lab="softmax"></div>
+
+**Predice antes de mover el control.** Si duplicas la diferencia de logits, ¿se duplica la probabilidad? Lo que pasa de 3 a 9 es la razón entre probabilidades. La primera probabilidad pasa de 3/4 a 9/10. Esta distinción reaparece al ajustar la [temperatura de generación](17-generacion.md).
